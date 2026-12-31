@@ -1,0 +1,112 @@
+/* @theme
+ * name: Modern Dark
+ * description: Near-black surfaces, soft hairlines and an inverted primary button
+ * author: OwnMile
+ * version: 2.0.0
+ * license: MIT
+ * mode: dark
+ */
+
+/* 1. Design tokens: edit these to restyle the whole page. --accent, --progress and --radius come from
+      the store settings; keep the var(...) references to respect them. */
+html,body{
+  --t-font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --t-bg:#0b0d11;
+  --t-surface:#111318;
+  --t-subtle:#171a20;
+  --t-fg:#ededef;
+  --t-muted:#8a8f98;
+  --t-line:#23262d;
+  --t-line-strong:#3a3f49;
+  --t-track:#2a2e36;
+  --t-ring:rgba(255,255,255,.14);
+  --t-link:var(--t-fg);
+  --t-done:var(--t-fg);
+  --t-dot:var(--progress);
+  --t-button-bg:var(--t-fg);
+  --t-button-fg:var(--t-bg);
+  --t-button-radius:var(--radius-sm,8px);
+  --t-radius:var(--radius,12px);
+  --t-radius-sm:var(--radius-sm,8px);
+  --t-shadow:none;
+  --t-heading-weight:600;
+  --t-heading-tracking:-.025em;
+  background:var(--t-bg);color:var(--t-fg);font-family:var(--t-font);color-scheme:dark;
+  -webkit-font-smoothing:antialiased;letter-spacing:normal
+}
+
+/* 2. Rules: map the tokens onto the page. Usually nothing below needs editing. */
+.site-header{background:var(--t-surface);border-color:var(--t-line)}
+.brand{font-family:inherit;font-weight:600;letter-spacing:-.015em}
+nav a{color:var(--t-muted)}
+nav a:hover,nav a[aria-current]{color:var(--t-fg)}
+.tracking-hero h1,.estimate h1{
+  font-size:clamp(1.75rem,3.6vw,2.25rem);font-weight:var(--t-heading-weight);line-height:1.15;
+  letter-spacing:var(--t-heading-tracking);text-transform:none;color:var(--t-fg)
+}
+.intro,.parcel-name,.eta small,.step-date,.events time,.item-variant,.lookup-separator,.empty,
+.customer-support,.customer-help details p,.estimate .brand,.parcel-details:has(.final-carrier) h3{color:var(--t-muted)}
+.lookup-card,.panel,.parcel{background:var(--t-surface);border:1px solid var(--t-line);border-radius:var(--t-radius);box-shadow:var(--t-shadow)}
+.lookup-card h2{font-size:.95rem;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--t-fg)}
+.lookup-card label{font-weight:500}
+.lookup-card input{
+  background:var(--t-surface);color:var(--t-fg);border:1px solid var(--t-line-strong);
+  border-radius:var(--t-radius-sm);padding:.55rem .75rem;transition:border-color .15s,box-shadow .15s
+}
+.lookup-card input:focus{outline:0;border-color:var(--t-fg);box-shadow:0 0 0 3px var(--t-ring)}
+.lookup-card button{
+  background:var(--t-button-bg);color:var(--t-button-fg);border:1px solid var(--t-button-bg);
+  border-radius:var(--t-button-radius);font-weight:500;letter-spacing:0;transition:opacity .15s
+}
+.lookup-card button:hover{opacity:.86}
+.lookup-separator{font-size:.75rem;letter-spacing:.08em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--t-link)}
+.order-result{font-size:1.25rem;font-weight:var(--t-heading-weight);letter-spacing:var(--t-heading-tracking);text-transform:none}
+.status-copy,.status-copy span{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.progress h3,.faq-heading{font-weight:600;letter-spacing:-.01em;text-transform:none}
+.freshness{background:var(--t-subtle);color:var(--t-muted);border:1px solid var(--t-line);font-weight:500}
+.status-icon{background:var(--t-subtle);border-color:var(--t-line);color:var(--t-link)}
+.action{background:var(--t-subtle);border-color:var(--t-line);border-radius:var(--t-radius-sm)}
+.route-visual svg rect{fill:var(--t-subtle);stroke:var(--t-line)}
+
+/* Progress steps and event history */
+.steps li{color:var(--t-muted);font-weight:500}
+.steps .done,.steps [aria-current]{color:var(--t-done);font-weight:600}
+.steps li::before{background:var(--t-track)}
+.steps li:not(:last-child)::after{border-bottom-color:var(--t-track)}
+.steps [aria-current]:not(:last-child)::after{border-image:linear-gradient(90deg,var(--progress) 0 22%,var(--t-track) 22% 100%) 1}
+.step-icon{color:var(--t-fg)}
+.steps li:not(.done) .step-icon{color:var(--t-line-strong)}
+.events li::before{background:var(--t-surface);border-color:var(--t-line)}
+.events li:not(:last-child)::after{border-left-color:var(--t-line)}
+.events li:first-child::before{background:var(--t-surface)}
+.events li.current::before{border-color:var(--t-surface);background:var(--t-dot);box-shadow:0 0 0 1px var(--t-dot)}
+.event-card{background:var(--t-subtle);color:var(--t-fg);border-radius:var(--t-radius-sm)}
+.event-card::before{border-right-color:var(--t-subtle)}
+
+/* Items, links, help and feedback */
+.item-thumb{background:var(--t-subtle);border-color:var(--t-line);border-radius:var(--t-radius-sm)}
+.final-carrier .icon{color:var(--t-muted)}
+.parcel-aside .shipment-items a{color:var(--t-fg);text-decoration-color:var(--t-line-strong);text-underline-offset:.2em}
+.customer-support a,.customer-help a,.products a,.shipment-items a{color:var(--t-link)}
+.products a{border-color:var(--t-line);border-radius:var(--t-radius-sm)}
+.customer-help details{border-color:var(--t-line)}
+.customer-help summary{font-weight:500}
+.feedback-bar{background:var(--t-subtle);border-color:var(--t-line);border-radius:var(--t-radius-sm)}
+.feedback-actions button{background:var(--t-surface);border-color:var(--t-line-strong);color:var(--t-fg);border-radius:var(--t-button-radius)}
+.feedback-actions button:hover{border-color:var(--t-fg)}
+
+@media(max-width:480px){
+  .steps li:not(:last-child)::after{border-left-color:var(--t-track)}
+}
+
+/* Dark-only: recolour the few light surfaces the base stylesheet hard-codes. */
+.lookup-card input{background:var(--t-bg)}
+.status-heading.highlight .status-icon,.action.highlight{background:#1f1611;border-color:#4a2b1a;color:#fdba74}
+.action.highlight .action-copy{color:#fed7aa}
+.events li.current.attention .event-card{background:#1f1611}
+.events li.current.attention .event-card::before{border-right-color:#1f1611}
+.events li.current.attention strong{color:#fdba74}
+.route-visual svg text{fill:var(--t-muted)}
+.feedback-thanks{background:#0f1f17;border-color:#1c3b2a;color:#86efac}
+.tracking-page .portal-upsell{--up-ink:var(--t-fg);--up-muted:var(--t-muted);--up-soft:var(--t-subtle)}

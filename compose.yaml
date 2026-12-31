@@ -1,0 +1,28 @@
+services:
+  tracker:
+    build: .
+    image: ${TRACKER_IMAGE:-ownmile:local}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 45s
+    ports:
+      - "127.0.0.1:${TRACKER_PORT:-8080}:8080"
+    environment:
+      TRACKER_OPERATOR_PASSWORD: ${TRACKER_OPERATOR_PASSWORD:?Generate a private operator password first}
+      TRACKER_ORIGIN: ${TRACKER_ORIGIN:-http://127.0.0.1:${TRACKER_PORT:-8080}}
+      TRACKER_RETENTION_DAYS: ${TRACKER_RETENTION_DAYS:-}
+    volumes:
+      - tracker-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/healthz', timeout=3).read() == b'ready'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+volumes:
+  tracker-data: {}

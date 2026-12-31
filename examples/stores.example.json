@@ -1,0 +1,30 @@
+[
+  {
+    "code": "store-en",
+    "shop": "example-store.myshopify.com",
+    "brand": "Example Store",
+    "lang": "en",
+    "tracking_url": "https://store.example/apps/tracking",
+    "defaults": {
+      "typography": "editorial",
+      "accent": "#242424",
+      "support_url": "https://store.example/pages/contact",
+      "page_title": {
+        "en": "Track your order"
+      },
+      "show_order_heading": true,
+      "show_delivery_estimate": false
+    }
+  },
+  {
+    "code": "store-themed",
+    "shop": "second-store.myshopify.com",
+    "brand": "Second Store",
+    "lang": "pt",
+    "tracking_url": "https://second-store.example/apps/tracking",
+    "defaults": {
+      "typography": "shop-theme",
+      "support_url": "https://second-store.example/pages/contact"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+**
+!requirements-server.txt
+!ownmile/
+!ownmile/**
+**/__pycache__/
+**/*.pyc

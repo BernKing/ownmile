@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Prepare your store · OwnMile</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:var(--foreground,#17191c); font:15px/1.5 var(--font-sans,system-ui,sans-serif) }
+main { max-width:860px; margin:clamp(12px,4vw,48px) auto; width:96% }
+header { display:flex; align-items:center; gap:9px; font-size:14px; font-weight:650 }
+header svg { width:27px; height:27px }
+h1 { margin:24px 0 6px; font-size:clamp(25px,4vw,34px); line-height:1.15; letter-spacing:-.04em }
+p { margin:0; color:var(--muted-foreground,#575e68); text-wrap:pretty }
+form { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px; align-items:start }
+.fields, .preview, .actions { min-width:0 }
+.fields { display:grid; gap:16px }
+label, legend { display:block; font-size:14px; font-weight:600; padding:0; margin-bottom:6px }
+input,select,button { font:inherit; font-size:16px; min-height:46px; border-radius:9px; padding:9px 12px; width:100% }
+input,select { color:inherit; background:var(--card,#fff); border:1px solid var(--border,#c9cdd2) }
+input::placeholder { color:var(--muted-foreground,#6a727d) }
+:focus-visible { outline:3px solid var(--ring,#2664b6); outline-offset:3px }
+small { display:block; font-size:13px; color:var(--muted-foreground,#575e68); margin-top:5px }
+summary { cursor:pointer; padding-block:8px; font-size:14px; font-weight:600 }
+#more { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:8px }
+#more label { display:flex; align-items:center; gap:8px; font-weight:400; margin:0; cursor:pointer; min-height:44px }
+#more label[hidden] { display:none }
+#more input { width:17px; height:17px; margin:0; min-height:0; accent-color:currentColor }
+fieldset { padding:0; margin:0; border:0; min-width:0 }
+.themes { display:flex; gap:6px; flex-wrap:wrap }
+.themes label { display:flex; flex:1; align-items:center; justify-content:center; gap:6px; margin:0; min-height:44px; padding:5px 8px; border-radius:9px; border:1px solid var(--border,#c9cdd2); font-weight:500; cursor:pointer }
+.themes label:has(:checked) { border-color:currentColor; box-shadow:inset 0 0 0 1px currentColor }
+.themes input { width:16px; height:16px; min-height:0; margin:0; accent-color:var(--foreground,#151719) }
+.preview { background:var(--secondary,#f2f4f6); padding:16px; border-radius:14px }
+.preview h2 { margin:0 0 12px; font-size:13px; font-weight:600; color:var(--secondary-foreground,#424953) }
+.sample { --ink:#191a1c; --paper:#fff; --edge:#dcdee2; --curve:6px; background:var(--paper); color:var(--ink); border-radius:10px; box-shadow:0 1px 5px #0001; font-size:13px; overflow-wrap:anywhere }
+.sample[data-theme=editorial] { --curve:0px; letter-spacing:.04em }
+.sample[data-theme=editorial] h3 { text-transform:uppercase; font-weight:500; font-size:17px }
+.sample[data-theme=shop-theme] { --paper:#f7faf9; --ink:#225346; --curve:10px }
+.sample[data-theme=modern-dark] { --ink:#ededef; --paper:#111318; --edge:#393f49; --curve:8px }
+.sample[data-theme=rounded-soft] { --paper:#fffaf3; --ink:#382d26; --edge:#e5d9ca; --curve:22px }
+#name { display:block; border-bottom:1px solid var(--edge); padding:14px 18px; font-size:16px }
+.sample section { padding:18px }
+.sample h3 { font-size:20px; line-height:1.25; text-align:center; letter-spacing:-.03em; margin:4px 0 18px }
+.example { border:1px solid var(--edge); border-radius:var(--curve); padding:9px 12px; margin:4px 0 14px }
+#track { display:block; text-align:center; padding:10px; font-weight:600; border-radius:var(--curve); background:var(--ink); color:var(--paper) }
+.actions { grid-column:1/-1; border-top:1px solid var(--border,#e0e2e5); padding-top:20px; display:grid; grid-template-columns:1fr auto; gap:12px 20px; align-items:center }
+.actions p { font-size:14px }
+button { background:var(--primary,#191a1c); color:var(--primary-foreground,#fff); font-weight:600; cursor:pointer; padding-inline:20px; font-size:15px; border:0 }
+button:hover { opacity:.9 }
+#result { grid-column:1/-1; font-weight:500; color:inherit }
+#result:empty { display:none }
+@media (max-width:640px) {
+  main { width:94% }
+  form,.actions { grid-template-columns:1fr; gap:18px }
+  .actions { border:0; padding:0; gap:10px }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#17191c"/><path stroke="white" stroke-width="1.5" stroke-linejoin="round" d="M7 11 16 6l9 5v10l-9 5-9-5zM7 11l9 5 9-5m-9 5v10m-5-17.5 9 5"/><circle cx="24" cy="8" r="3.5" fill="#36ce95" stroke="#17191c"/></svg>
+OwnMile
+</header>
+<h1>Prepare your tracking page</h1>
+<p>Try a language and style, then save a file for one new store. This page works offline and never connects to Shopify.</p>
+<noscript>Open this file in a browser with JavaScript enabled to preview and download settings.</noscript>
+<form id="setup" autocomplete="off">
+<div class="fields">
+  <div>
+    <label for="brand">Store name</label>
+    <input id="brand" maxlength="100" required placeholder="Example Store" dir="auto">
+  </div>
+  <div>
+    <label for="shop">Original Shopify domain</label>
+    <input id="shop" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="100" placeholder="example-training-shop.myshopify.com" aria-describedby="hint">
+    <small id="hint">Check Shopify → Settings → Domains. Never enter a password or API key.</small>
+  </div>
+  <div>
+    <label for="language">Customer language</label>
+    <select id="language">
+      <option value="en">English</option><option value="pt">Português</option><option value="es">Español</option>
+      <option value="pl">Polski</option><option value="cs">Čeština</option>
+      <option value="fr">Français</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="fi">Suomi</option><option value="nl">Nederlands</option>
+    </select>
+  </div>
+  <details>
+    <summary>Offer more languages</summary>
+    <small>Your installer can link each language from the store menu. The customer language above stays the default.</small>
+    <div id="more"></div>
+  </details>
+  <fieldset>
+    <legend>Page style</legend>
+    <div class="themes">
+      <label><input type="radio" name="theme" value="minimal" checked>Minimal</label>
+      <label><input type="radio" name="theme" value="modern-dark">Dark</label>
+      <label><input type="radio" name="theme" value="rounded-soft">Soft</label>
+      <label><input type="radio" name="theme" value="editorial">Editorial</label>
+      <label><input type="radio" name="theme" value="shop-theme">Shopify</label>
+    </div>
+    <small>Shopify uses your store’s own fonts and colors when embedded.</small>
+  </fieldset>
+</div>
+<aside class="preview">
+  <h2>Style preview · Fictional order</h2>
+  <div id="sample" class="sample">
+    <strong id="name" dir="auto"></strong>
+    <section>
+      <h3 id="title"></h3>
+      <span id="order"></span><div class="example">#1001</div>
+      <span id="email"></span><div class="example">demo@example.test</div>
+      <span id="track"></span>
+    </section>
+  </div>
+</aside>
+<div class="actions">
+  <p>Customers will need their checkout email. Downloading these settings leaves your store and its emails unchanged. Give the file to your installer for a private test.</p>
+  <button type="submit">Download settings</button>
+  <p id="result" role="status"></p>
+</div>
+</form>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId("setup"), brand = byId("brand"), shop = byId("shop"), language = byId("language");
+const copy = {
+  fr: ["Suivre votre commande", "Numéro de commande ou de suivi", "E-mail utilisé pour la commande", "Suivre la commande"],
+  it: ["Segui il tuo ordine", "Numero d’ordine o di tracciamento", "Email usata al checkout", "Segui ordine"],
+  de: ["Bestellung verfolgen", "Bestell- oder Sendungsnummer", "E-Mail-Adresse aus der Bestellung", "Bestellung verfolgen"],
+  fi: ["Seuraa tilaustasi", "Tilaus- tai seurantanumero", "Tilauksen sähköpostiosoite", "Seuraa tilausta"],
+  nl: ["Volg je bestelling", "Bestel- of trackingnummer", "E-mailadres van je bestelling", "Volg bestelling"],
+  en: ["Track your order", "Order or tracking number", "Checkout email", "Track order"],
+  pt: ["Acompanhar encomenda", "Número da encomenda ou de seguimento", "E-mail", "Seguir encomenda"],
+  es: ["Seguir mi pedido", "Número de pedido o de seguimiento", "Correo electrónico de la compra", "Consultar pedido"],
+  pl: ["Śledź zamówienie", "Numer zamówienia lub przesyłki", "Adres e-mail podany przy zakupie", "Sprawdź zamówienie"],
+  cs: ["Sledovat objednávku", "Číslo objednávky nebo zásilky", "E-mail uvedený v objednávce", "Sledovat objednávku"]
+};
+for (const option of language.options) {
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.value = option.value;
+  const label = document.createElement("label");
+  label.append(box, option.text);
+  byId("more").append(label);
+}
+const extras = byId("more").querySelectorAll("input");
+function preview() {
+  for (const box of extras) {
+    box.disabled = box.value === language.value;
+    box.parentElement.hidden = box.disabled;
+  }
+  byId("name").textContent = brand.value.trim() || "Example Store";
+  byId("sample").lang = language.value;
+  byId("sample").dataset.theme = form.elements.theme.value;
+  ["title", "order", "email", "track"].forEach((id, i) => byId(id).textContent = copy[language.value][i]);
+  byId("result").textContent = "";
+  brand.setCustomValidity(brand.value.trim() ? "" : "Enter the name customers will see.");
+  const domain = shop.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const valid = /^[a-z0-9]+(?:-[a-z0-9]+)*\.myshopify\.com$/.test(domain) && domain.split(".")[0].length <= 63;
+  shop.setCustomValidity(valid ? "" : "Use the original address ending in .myshopify.com, without an admin or page path.");
+  return domain;
+}
+form.addEventListener("input", preview);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const domain = preview();
+  if (!form.reportValidity()) return;
+  const store = {
+    code: "store", shop: domain, brand: brand.value.trim(), lang: language.value,
+    defaults: {typography: form.elements.theme.value, show_tracking_lookup: false, results_first: true}
+  };
+  const additional = Array.from(extras).filter(box => box.checked && !box.disabled).map(box => box.value);
+  if (additional.length) store.languages = [language.value, ...additional];
+  const file = new Blob([JSON.stringify([store], null, 2) + "\n"], {type:"application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "stores.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  byId("result").textContent = "Look for stores.json in Downloads. Ask for a private preview before changing your store’s tracking link.";
+});
+const chosen = new URLSearchParams(location.search);
+if (Object.hasOwn(copy, chosen.get("lang"))) language.value = chosen.get("lang");
+for (const radio of form.elements.theme) if (radio.value === chosen.get("theme")) radio.checked = true;
+preview();
+</script>
+</body>
+</html>

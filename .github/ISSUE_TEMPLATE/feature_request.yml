@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a feature, theme, language or carrier improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional examples. Remove store names, customer details and secrets from text and screenshots.
+        Report security problems privately using SECURITY.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem does this solve for a merchant or shopper?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Keep the core dependency-free. Customer results add no JavaScript and hide shipment origins.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Version and installation type
+      placeholder: 1.0.0, Docker Compose

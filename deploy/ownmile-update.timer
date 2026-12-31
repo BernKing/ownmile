@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for stable OwnMile updates weekly
+
+[Timer]
+OnCalendar=Sun *-*-* 04:00:00
+RandomizedDelaySec=30min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

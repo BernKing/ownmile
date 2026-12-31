@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release-*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install ruff==0.17.8
+      - run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile and test
+        run: make check
+      - name: Check the command line
+        run: python3 -m ownmile --help
+      - name: Build and verify the release archive twice
+        run: |
+          python tools/package.py
+          sha256sum dist/ownmile.zip > "$RUNNER_TEMP/parcel.sha256"
+          python tools/package.py
+          sha256sum --check "$RUNNER_TEMP/parcel.sha256"
+      - name: Test a fresh installation from the release ZIP
+        run: |
+          unzip -q dist/ownmile.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/ownmile"
+          python -m pip install .
+          python -m pip check
+          python -I tools/smoke_install.py
+          python tools/build_demo.py
+          cmp demo/index.html dist/demo/index.html
+          cmp demo/setup.html setup.html
+          cd "$RUNNER_TEMP"
+          ownmile theme preview minimal -o preview.html
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise a disposable Compose installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/package.py
+          unzip -q dist/ownmile.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/ownmile"
+          compose_test_stack() {
+            local project
+            project=$(python3 -c 'import json; print(json.load(open(".runtime/state.json"))["project"])')
+            docker compose --env-file .runtime/tracker.env --project-name "$project" "$@"
+          }
+          trap 'if [[ -f .runtime/tracker.env ]]; then compose_test_stack down --volumes; fi' EXIT
+          python3 tools/manage.py install
+          source .runtime/tracker.env
+          echo "::add-mask::$TRACKER_OPERATOR_PASSWORD"
+          url=http://127.0.0.1:8080
+          test "$(curl -fsS "$url/healthz")" = ready
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/")" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/proxy")" = 404
+          curl -fsS -u "admin:$TRACKER_OPERATOR_PASSWORD" "$url/" | grep -q 'Verify connection'
+          compose_test_stack exec -T tracker python - < tools/smoke_install.py
+          compose_test_stack exec -T tracker touch /data/volume-test
+          mkdir "$RUNNER_TEMP/newer"
+          unzip -q "$GITHUB_WORKSPACE/dist/ownmile.zip" -d "$RUNNER_TEMP/newer"
+          next="$RUNNER_TEMP/newer/ownmile"
+          sed -i 's/^version = .*/version = "9999.0.0"/' "$next/pyproject.toml"
+          python3 tools/manage.py update "$next"
+          compose_test_stack exec -T tracker test -f /data/volume-test
+          python3 tools/manage.py rollback
+          compose_test_stack exec -T tracker test -f /data/volume-test
+          test "$(curl -fsS "$url/healthz")" = ready

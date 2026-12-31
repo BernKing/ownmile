@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply a verified compatible OwnMile release
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ownmile
+ExecStart=/usr/bin/python3 tools/manage.py auto
+Environment=GIT_TERMINAL_PROMPT=0
+UMask=0077
+TimeoutStartSec=20min

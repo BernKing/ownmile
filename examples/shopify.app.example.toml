@@ -1,0 +1,17 @@
+# Example Shopify App Proxy configuration for `shopify app deploy`
+client_id = "REPLACE_WITH_YOUR_APP_CLIENT_ID"
+name = "OwnMile"
+application_url = "https://tracking.example.com"
+embedded = false
+
+[access_scopes]
+# The proxy needs write_app_proxy. This starter grants no fulfillment writes.
+scopes = "read_orders,write_app_proxy"
+
+[webhooks]
+api_version = "2026-10"
+
+[app_proxy]
+url = "https://tracking.example.com/proxy"
+subpath = "tracking"
+prefix = "apps"

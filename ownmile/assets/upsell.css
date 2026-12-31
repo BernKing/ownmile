@@ -1,0 +1,23 @@
+/* Post-purchase product recommendations on the tracking page. Colors and radius follow the store theme. */
+.portal-upsell{--up-ink:var(--t-fg,#1a1a1a);--up-muted:var(--t-muted,#696969);--up-soft:#f6f5f3;--up-red:#b3261e;
+  container-type:inline-size;margin:28px 0 8px;color:var(--up-ink);font-family:inherit;font-size:14px;line-height:1.4;text-align:left}
+.portal-upsell,.portal-upsell *{box-sizing:border-box;letter-spacing:normal}
+.portal-upsell .sub{margin:0 0 12px}
+/* Doubled class beats high-specificity Shopify theme heading overrides. */
+.portal-upsell.portal-upsell h3{margin:0;padding:0;font-family:inherit;font-size:14px;font-weight:600;color:inherit;letter-spacing:normal;text-transform:none}
+.portal-upsell .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.portal-upsell .g li{max-width:260px;margin:0;padding:0;list-style:none}
+.portal-upsell .g li::before,.portal-upsell .g li::after{content:none}
+.portal-upsell a{display:flex;flex-direction:column;gap:7px;height:100%;text-decoration:none;color:inherit;font-size:12.5px}
+.portal-upsell a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.portal-upsell .img{position:relative;display:block;aspect-ratio:1;border-radius:var(--t-radius-sm,8px);overflow:hidden;background:var(--up-soft)}
+.portal-upsell .img img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .3s}
+.portal-upsell a:hover .img img{transform:scale(1.04)}
+.portal-upsell .badge{position:absolute;top:6px;left:6px;background:var(--up-red);color:#fff;font-size:10.5px;font-weight:700;line-height:1.3;padding:3px 7px;border-radius:99px}
+.portal-upsell .nm{display:block;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.portal-upsell .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;color:var(--up-muted)}
+.portal-upsell .pr .new,.portal-upsell .pr s{white-space:nowrap}
+.portal-upsell .pr .new{color:var(--up-ink);font-weight:700;font-size:13.5px}
+.portal-upsell .pr s{font-size:11px;margin:0}
+@container (max-width:420px){.portal-upsell .g{gap:10px}}
+@media (prefers-reduced-motion:reduce){.portal-upsell .img img{transition:none}.portal-upsell a:hover .img img{transform:none}}

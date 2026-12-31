@@ -1,0 +1,28 @@
+body{font:400 16px/1.8 Montserrat,sans-serif;letter-spacing:.6px}
+.brand{font-family:inherit}
+body .masthead .collections a{font-size:15px;font-weight:700;line-height:1.3;letter-spacing:.3px}
+.tracking-hero h1,.order-result,.status-copy,.status-copy span,.estimate h1{
+  font-size:30px;font-weight:400;line-height:36px;letter-spacing:.8px;text-transform:uppercase
+}
+.lookup-card label,.lookup-card h2,.lookup-separator{
+  font:inherit;letter-spacing:inherit;text-transform:none
+}
+.lookup-card input{font:400 16px/24px Montserrat,sans-serif;letter-spacing:.4px}
+.lookup-card button{font:500 15px/18px Montserrat,sans-serif;letter-spacing:.6px}
+.steps .step-date{font-weight:400;font-size:12.8px;line-height:1.8}
+.events time{font-size:16px;font-weight:400;line-height:44px}
+.events li.current::before{top:1.2rem}
+.event-card>:last-child{font-size:16px;font-weight:400;line-height:32px}
+.parcel-details h3,.parcel-details p strong{font-size:16px;font-weight:400;line-height:40px}
+.parcel-details p,.shipment-items li{font-size:16px;line-height:30px}
+.item-variant{font-size:14px;line-height:20px}
+.item-quantity{font-size:12px;line-height:16px}
+.faq-heading{font-size:18px;font-weight:400;line-height:1.3;letter-spacing:2.52px}
+.customer-help summary{font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.72px;text-transform:uppercase}
+.customer-help details p{font-size:14px;line-height:1.55}
+@media(max-width:749px){
+  body{font-size:15px}
+  .tracking-hero h1,.order-result,.status-copy,.status-copy span,.estimate h1{letter-spacing:.6px}
+  .status-copy,.status-copy span{font-size:22px;line-height:28px}
+  .steps .step-date{font-size:12px}
+}

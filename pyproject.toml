@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ownmile"
+version = "1.0.0-beta.2"
+description = "Self-hosted order tracking page and shipment dashboard for your own Shopify stores."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "ownmile/assets/Montserrat-OFL.txt"]
+requires-python = ">=3.11,<3.15"
+keywords = ["shopify", "tracking", "ecommerce", "self-hosted", "sqlite"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+]
+dependencies = []
+
+[project.optional-dependencies]
+server = ["gunicorn==26.2.0"]
+
+[project.scripts]
+ownmile = "ownmile.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ownmile*"]
+
+[tool.setuptools.package-data]
+ownmile = ["assets/*", "assets/themes/*.css", "assets/themes/community/*.css", "tracking/locales/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# Errors, unused code, likely bugs, and security checks. Formatting is left to the author.
+select = ["E9", "F", "B", "S", "PLE", "PERF", "UP"]
+ignore = [
+    "B905",             # zip() lengths are fixed by construction
+    "S101",             # assert is used in tests and tools
+    "S110", "S112",     # best-effort cleanup paths
+    "S603", "S607",     # subprocess calls use fixed argument lists, never a shell
+    "S608",             # SQL fragments are module constants; every value is bound
+    "PERF203",          # retry loops need try inside the loop
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+
+[project.urls]
+Repository = "https://github.com/BernKing/ownmile"
+Security = "https://github.com/BernKing/ownmile/security/policy"

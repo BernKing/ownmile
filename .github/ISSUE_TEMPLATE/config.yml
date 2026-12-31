@@ -1,0 +1,7 @@
+# Security problems do not belong in public issues. See SECURITY.md: open the
+# Security tab and select "Report a vulnerability".
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/BernKing/ownmile/security/policy
+    about: See the reporting form and fallback email.

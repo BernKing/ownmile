@@ -1,0 +1,48 @@
+# Local runtime state & SQLite databases (never commit!)
+state/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.lock
+.writeback-state.*.json
+.token-cache-*.json
+
+# Secrets & local configs
+.env
+.env.*
+*.env
+stores.json
+!examples/stores.example.json
+
+# Python build & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+
+# Single-store installation
+.runtime/
+credentials.json
+jobs.json
+pending-*
+*.db
+*.sqlite
+*.pem
+*.key
+*.env.*
+!examples/.env.example
+*.log
+*.sql
+*.sql.gz
+*.bak
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.sqlite3.gz
+backups/
+*.p12
+*.pfx

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
+<title>Theme gallery · OwnMile</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#17191c;background:#f4f5f7;font:15px/1.48 system-ui,sans-serif}
+header,header strong,nav{display:flex;align-items:center;gap:12px}
+header{height:68px;padding:0 3vw;background:white;border-bottom:1px solid #dedfe3;justify-content:space-between}
+header svg{width:30px;height:30px}
+header strong{letter-spacing:-.03em;font-size:17px}
+main{max-width:1640px;margin:auto;display:grid;grid-template-columns:280px 1fr;gap:32px;padding:28px 3vw}
+h1{font-size:27px;margin:0;letter-spacing:-.05em}
+p{margin:6px 0 20px;color:#565c65;font-size:14px}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}
+select,a,button{color:inherit;border:1px solid #d4d7dc;text-decoration:none;background:white;border-radius:9px;min-height:44px;font:inherit;padding:9px 13px;cursor:pointer}
+select{width:100%;font-size:16px}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:550}
+button{width:100%;margin-top:20px}
+a{background:#18191c;color:white;border:0}
+a:hover,button:hover{opacity:.82}
+:focus-visible{outline:3px solid #1877d1;outline-offset:3px}
+iframe{width:100%;height:calc(100dvh - 124px);min-height:510px;border-radius:14px;border:1px solid #dcdee2;background:white;box-shadow:0 2px 6px #00000007}
+#note{margin:10px 0 18px;font-size:13px}
+@media(max-width:780px){
+header{height:60px;padding:0 14px}header strong{font-size:15px;gap:6px}header svg{width:23px}
+main{display:block;padding:14px}h1{font-size:23px}p{margin:2px 0 8px;font-size:13px}
+section{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+label{margin-top:5px;font-size:13px}select,button{padding-inline:6px}button{align-self:end;margin-top:0}
+#note{margin:8px 0 12px}iframe{height:72dvh}a{font-size:13px;padding:8px}
+}
+@media(max-width:440px){
+section{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+section>div:first-child,section>button{grid-column:1/-1}
+}
+@media(max-width:350px){
+section{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header><strong><!--LOGO-->OwnMile</strong><a id="setup" href="setup.html">Use this style →</a></header>
+<main><aside>
+<h1>Theme gallery</h1>
+<p>Explore a fictional order. Nothing connects to your store.</p>
+<section>
+<div><label for="theme">Theme</label><select id="theme"></select></div>
+<div><label for="lang">Language</label><select id="lang"></select></div>
+<div><label for="stage">Shipment</label><select id="stage"></select></div>
+<button type="button" id="download">Download CSS ↓</button>
+</section>
+<p id="note" role="status"></p><noscript>Enable JavaScript for the offline preview.</noscript>
+</aside>
+<iframe sandbox="" title="Sample tracking page"></iframe>
+</main>
+<script>
+const data = /*DATA*/;
+const byId = id => document.getElementById(id);
+const theme = byId("theme"), lang = byId("lang"), stage = byId("stage");
+const frame = document.querySelector("iframe");
+function fill(element, choices, selected) {
+  for (const [key, value] of Object.entries(choices)) {
+    element.add(new Option(value.name || value, key, false, selected === key));
+  }
+}
+fill(theme, data.gallery, "minimal");
+fill(lang, data.languages, "en");
+fill(stage, data.stages, "in_transit");
+function show() {
+  const item = data.gallery[theme.value];
+  byId("note").textContent = item.description + ".";
+  const css = data.base + (theme.value === "editorial" ? data.fonts : "") + item.css;
+  frame.srcdoc = '<!doctype html><html lang="' + lang.value + '"><head><meta charset="utf-8"><style>' +
+    css + '</style></head>' + data.pages[stage.value][lang.value] + '</body></html>';
+  byId("setup").href = "setup.html?" + new URLSearchParams({theme:theme.value,lang:lang.value});
+}
+document.addEventListener("change", show);
+byId("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data.gallery[theme.value].css], {type:"text/css"}));
+  a.download = theme.value + ".css";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+show();
+</script>
+</body></html>

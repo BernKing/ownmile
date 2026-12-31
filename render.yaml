@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ownmile
+    runtime: docker
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    disk:
+      name: tracker-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: TRACKER_OPERATOR_PASSWORD
+        generateValue: true
